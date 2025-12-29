@@ -24,7 +24,9 @@ class StudentData(BaseModel):
     ai_usage_time_minutes: float
     ai_dependency_score: float
     attendance_percentage: float
-
+@app.get("/")
+def root():
+    return {"status": "ok"}
 @app.post("/predict")
 def predict(data: StudentData):
     # Make prediction
